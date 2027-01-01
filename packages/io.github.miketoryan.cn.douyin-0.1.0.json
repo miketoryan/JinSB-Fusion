@@ -1,0 +1,18 @@
+{
+ "id": "io.github.miketoryan.cn.douyin",
+ "name": "抖音 · 广告过滤",
+ "version": "0.1.0",
+ "author": "JinSB-Fusion",
+ "description": "推荐流广告标记过滤。未真机验证。仅主线程，无法识别时放行。",
+ "section": "Apps",
+ "app": "com.ss.iphone.ugc.Aweme",
+ "prefs": [
+  {
+   "key": "ad0",
+   "title": "推荐流广告标记过滤",
+   "kind": "switch",
+   "default": true
+  }
+ ],
+ "script": "(function () {\n  let active = true;\n  onSwitch(function (on) { active = !!on; });\n  hook(\"AWEAwemeResponseModel\", \"setAwemeList:\", function (owner, original, list) {\n    let output = list;\n    try {\n      if (active && pref(\"ad0\") && Array.isArray(list)) {\n        const keep = [];\n        for (const entry of list) {\n          const flag = entry.isAds();\n          if (flag !== true && flag !== 1) keep.push(entry);\n        }\n        if (keep.length > 0 && keep.length < list.length) output = keep;\n      }\n    } catch (_) { output = list; }\n    return original(output);\n  });\n})();\n"
+}

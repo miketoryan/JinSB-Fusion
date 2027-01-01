@@ -1,0 +1,42 @@
+{
+ "id": "io.github.miketoryan.cn.xhs",
+ "name": "小红书 · 广告过滤",
+ "version": "0.1.0",
+ "author": "JinSB-Fusion",
+ "description": "开屏广告配置、首页固定广告位、视频中插、搜索广告、评论区广告。未真机验证。",
+ "section": "Apps",
+ "app": "com.xingin.discover",
+ "prefs": [
+  {
+   "key": "ad0",
+   "title": "开屏广告配置",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "ad1",
+   "title": "首页固定广告位",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "ad2",
+   "title": "视频中插",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "ad3",
+   "title": "搜索广告",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "ad4",
+   "title": "评论区广告",
+   "kind": "switch",
+   "default": true
+  }
+ ],
+ "script": "(function () {\n  const controls = [];\n  let active = true;\n  function add(key, target, method, value) {\n    try {\n      const toggle = always(target, method, value);\n      if (typeof toggle === \"function\") controls.push([key, toggle]);\n    } catch (_) {}\n  }\n  add(\"ad0\", \"XYPHSplashAdsConfig_CPT\", \"currentAdsGroups\", 0);\n  add(\"ad0\", \"XYPHSplashAdsConfig_CPT\", \"adsGroups\", 0);\n  add(\"ad1\", \"XYIndepHomeFeedDataSource\", \"insert2PostionAd\", 0);\n  add(\"ad1\", \"XYIndepHomeFeedDataSource\", \"realPerfomSecondPositionAdAction\", 0);\n  add(\"ad2\", \"+XYVFExpManager\", \"vfMidRollAdEnable\", 0);\n  add(\"ad2\", \"+XYVFExpManager\", \"adsMidRollPreAdNewVersionEnable\", 0);\n  add(\"ad3\", \"XYPHSRNotesRecommendModel\", \"ads\", 0);\n  add(\"ad3\", \"XYPHSRNotesDataSource\", \"loadedAds\", 0);\n  add(\"ad4\", \"XYVFVideoContentModel\", \"adsComment\", 0);\n  add(\"ad4\", \"XYVFVideoContentModel\", \"adsViewComment\", 0);\n  add(\"ad4\", \"XYVFVideoContentModel\", \"adsCmtTopModel\", 0);\n  add(\"ad4\", \"_TtC11XYNoteBasic14XYPortraitNote\", \"adsComment\", 0);\n  add(\"ad4\", \"_TtC11XYNoteBasic14XYPortraitNote\", \"adsViewComment\", 0);\n  add(\"ad4\", \"_TtC11XYNoteBasic14XYPortraitNote\", \"adsCmtTopModel\", 0);\n  function sync() {\n    for (const pair of controls) {\n      let enabled = false;\n      try { enabled = active && !!pref(pair[0]); } catch (_) {}\n      try { pair[1](enabled); } catch (_) {}\n    }\n  }\n  onPrefs(sync);\n  onSwitch(function (on) { active = !!on; sync(); });\n  sync();\n})();\n"
+}

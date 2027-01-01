@@ -1,0 +1,36 @@
+{
+ "id": "io.github.miketoryan.cn.wechat",
+ "name": "微信 · 广告过滤",
+ "version": "0.1.0",
+ "author": "JinSB-Fusion",
+ "description": "公众号广告卡片、小程序开屏、朋友圈广告过期标记、视频号广告有效性。未真机验证。",
+ "section": "Apps",
+ "app": "com.tencent.xin",
+ "prefs": [
+  {
+   "key": "ad0",
+   "title": "公众号广告卡片",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "ad1",
+   "title": "小程序开屏",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "ad2",
+   "title": "朋友圈广告过期标记",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "ad3",
+   "title": "视频号广告有效性",
+   "kind": "switch",
+   "default": true
+  }
+ ],
+ "script": "(function () {\n  const controls = [];\n  let active = true;\n  function add(key, target, method, value) {\n    try {\n      const toggle = always(target, method, value);\n      if (typeof toggle === \"function\") controls.push([key, toggle]);\n    } catch (_) {}\n  }\n  add(\"ad0\", \"+BrandTLCanvasCardMgr\", \"isAdRequestOpen\", 0);\n  add(\"ad0\", \"+BrandTLCanvasCardMgr\", \"isAdCardOpen\", 0);\n  add(\"ad0\", \"BrandTLFlutterViewController\", \"enableAd\", 0);\n  add(\"ad1\", \"WAAppTaskSplashADConfig\", \"canShowSplashADWindow\", 0);\n  add(\"ad1\", \"WAAppTaskSplashADConfig\", \"canHotStartShowSplashAD\", 0);\n  add(\"ad2\", \"WCAdvertiseInfo\", \"adExpired\", 1);\n  add(\"ad3\", \"WCAdFinderInfo\", \"isValid\", 0);\n  function sync() {\n    for (const pair of controls) {\n      let enabled = false;\n      try { enabled = active && !!pref(pair[0]); } catch (_) {}\n      try { pair[1](enabled); } catch (_) {}\n    }\n  }\n  onPrefs(sync);\n  onSwitch(function (on) { active = !!on; sync(); });\n  sync();\n})();\n"
+}

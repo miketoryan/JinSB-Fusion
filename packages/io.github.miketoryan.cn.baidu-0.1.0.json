@@ -1,0 +1,18 @@
+{
+ "id": "io.github.miketoryan.cn.baidu",
+ "name": "百度网盘 · 通用开屏",
+ "version": "0.1.0",
+ "author": "JinSB-Fusion",
+ "description": "第三方开屏广告（通用测试）。未真机验证。可能无效或延长开屏等待。",
+ "section": "Apps",
+ "app": "com.baidu.netdisk",
+ "prefs": [
+  {
+   "key": "ad0",
+   "title": "第三方开屏广告（通用测试）",
+   "kind": "switch",
+   "default": true
+  }
+ ],
+ "script": "(function () {\n  const controls = [];\n  let active = true;\n  function add(key, target, method, value) {\n    try {\n      const toggle = always(target, method, value);\n      if (typeof toggle === \"function\") controls.push([key, toggle]);\n    } catch (_) {}\n  }\n  add(\"ad0\", \"KSSplashAdView\", \"loadAdData\", 0);\n  add(\"ad0\", \"KSSplashAd\", \"loadAdData\", 0);\n  add(\"ad0\", \"BUSplashAdView\", \"loadAdData\", 0);\n  add(\"ad0\", \"CSJSplashAd\", \"loadAdData\", 0);\n  add(\"ad0\", \"SigmobSplashAd\", \"loadSplashAd\", 0);\n  add(\"ad0\", \"WindSplashAd\", \"loadAdData\", 0);\n  function sync() {\n    for (const pair of controls) {\n      let enabled = false;\n      try { enabled = active && !!pref(pair[0]); } catch (_) {}\n      try { pair[1](enabled); } catch (_) {}\n    }\n  }\n  onPrefs(sync);\n  onSwitch(function (on) { active = !!on; sync(); });\n  sync();\n})();\n"
+}

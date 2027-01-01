@@ -1,25 +1,36 @@
 # JinSB-Fusion
 
-第三方 JinSB 插件订阅源。当前提供 TikTok US Lite 0.1.0 测试版，尚未在美区客户端真机验证。
+第三方 JinSB 测试源，收录 12 个国内应用插件及 TikTok US Lite。未在 iPhone 上实测。仅用于本地过滤，应用升级后可能失效。
 
-## 添加订阅
+## 安装与停用
 
-在 JinSB 的 Sources 中添加以下目录地址，保留末尾的斜线。
+在 Sources 添加以下地址。已经添加过的用户刷新原源即可。
 
 ```text
 https://raw.githubusercontent.com/miketoryan/JinSB-Fusion/main/
 ```
 
-在源内安装 TikTok US Lite，然后在 Apps 中选择 TikTok，启用插件并点 Inject。彻底关闭 TikTok 后需要重新注入。
+按需安装一个插件，在 Apps 选择对应应用并开启插件，点击 Inject。请先停用同一应用的其他同类插件。关闭目标应用后注入失效。若出现闪退、加载停滞或内容缺失，停用插件，彻底关闭目标应用并重新打开，先不要再次注入。
 
-## 功能与验证
+## 国内应用 0.1.0
 
-目标应用为 `com.zhiliaoapp.musically`。插件尝试过滤 For You 推荐流中明确标记为广告的视频。遇到无法识别的数据或整批均为广告时保留原列表。插件不修改地区设置。
+- **微信**　公众号广告卡片、小程序开屏、朋友圈广告过期标记、视频号广告有效性。
+- **小红书**　开屏广告配置、首页固定广告位、视频中插、搜索广告、评论区广告。
+- **微博**　首页下拉刷新广告、视频贴片与中插。
+- **抖音**　推荐流广告标记过滤。
+- **携程旅行**　开屏展示与预加载。
+- **飞猪旅行**　第三方开屏广告。
+- **有道翻译官**　首屏广告展示判断。
+- **驾校一点通**　热启动开屏广告。
+- **百度网盘**　第三方开屏广告（通用测试）。
+- **夸克网盘**　第三方开屏广告（通用测试）。
+- **美图秀秀**　第三方开屏广告（通用测试）。
+- **中国电信**　第三方开屏广告（通用测试）。
 
-- `[TT-US] removed=2` 表示本批过滤了两条广告。
-- `[TT-US] skipped incompatible response` 表示数据不兼容，本批跳过。
-- 没有日志时无法仅凭注入成功判断过滤是否生效。
+后四款共用相同的广告 SDK 接口，未确认各版本都使用这些组件。注入前已经出现的广告可能无法处理。抖音仅在主线程检查广告标记，无法判断或整批都是广告时保留原列表。微博没有改动评论区或启动窗口。微信不处理聊天记录。
 
-插件只记录过滤数量或固定错误提示，不上传日志。若出现异常，关闭 TikTok 后正常重开，暂不注入。
+## TikTok US Lite 0.1.0
 
-[订阅索引](repo.json) · [插件包](packages/io.github.miketoryan.tiktokuslite-0.1.0.json) · [JinSB 官方插件接口参考](https://github.com/34306/jinsb/tree/2.3.2/source/tweaks/TikTokLite)
+仅供 `com.zhiliaoapp.musically`。尝试过滤 For You 推荐广告。日志 `[TT-US] removed=2` 表示本批移除两条，`[TT-US] skipped incompatible response` 表示本批跳过。未修改本包。
+
+[安全审查与参考来源](REVIEW.md) · [订阅索引](repo.json)
