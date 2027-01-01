@@ -1,39 +1,28 @@
 {
  "name": "JinSB-Fusion",
- "description": "应用广告过滤测试源 · 国内应用及美区 TikTok",
+ "description": "微信、小红书、微博、抖音 · 测试版",
  "packages": [
   {
-   "id": "io.github.miketoryan.tiktokuslite",
-   "name": "TikTok US Lite",
-   "version": "0.1.0",
-   "author": "JinSB-Fusion",
-   "description": "美区 TikTok 推荐流广告过滤（测试版，未真机验证）",
-   "section": "Apps",
-   "app": "com.zhiliaoapp.musically",
-   "file": "packages/io.github.miketoryan.tiktokuslite-0.1.0.json",
-   "sha256": "f561c77ac2d69177fdecaf7000cef6b59c82b73892eae47d1ebc0652e0bda02b"
-  },
-  {
    "id": "io.github.miketoryan.cn.wechat",
-   "name": "微信 · 广告过滤",
-   "version": "0.1.0",
+   "name": "微信 · 增强",
+   "version": "0.2.0",
    "author": "JinSB-Fusion",
-   "description": "公众号广告卡片、小程序开屏、朋友圈广告过期标记、视频号广告有效性。未真机验证。",
+   "description": "防撤回、语音转发入口、朋友圈原图、双侧滑动返回（四项默认关闭），保留公众号、朋友圈、视频号广告过滤。实验版。",
    "section": "Apps",
    "app": "com.tencent.xin",
-   "file": "packages/io.github.miketoryan.cn.wechat-0.1.0.json",
-   "sha256": "ad3fae7e4e37554c9765b6f557f1f355280d61cacec81c3bace17c2e7c325d94"
+   "file": "packages/io.github.miketoryan.cn.wechat-0.2.0.json",
+   "sha256": "961ae8957207c435ffb347d55042a3976124b9e846ce75b1ea1562aad4ba94c8"
   },
   {
    "id": "io.github.miketoryan.cn.xhs",
    "name": "小红书 · 广告过滤",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "author": "JinSB-Fusion",
-   "description": "开屏广告配置、首页固定广告位、视频中插、搜索广告、评论区广告。未真机验证。",
+   "description": "首页固定广告位、视频中插、搜索广告、评论区广告。未真机验证。",
    "section": "Apps",
    "app": "com.xingin.discover",
-   "file": "packages/io.github.miketoryan.cn.xhs-0.1.0.json",
-   "sha256": "76363f2947430db0d086e1aed810134ebf1c53d7b01b11aedb6c332c044d0902"
+   "file": "packages/io.github.miketoryan.cn.xhs-0.2.0.json",
+   "sha256": "b590cc1582317a229fa6293060baba3158e353efac73cdc7de44af3735a059ba"
   },
   {
    "id": "io.github.miketoryan.cn.weibo",
@@ -49,101 +38,13 @@
   {
    "id": "io.github.miketoryan.cn.douyin",
    "name": "抖音 · 广告过滤",
-   "version": "0.1.0",
+   "version": "0.1.1",
    "author": "JinSB-Fusion",
    "description": "推荐流广告标记过滤。未真机验证。仅主线程，无法识别时放行。",
    "section": "Apps",
    "app": "com.ss.iphone.ugc.Aweme",
-   "file": "packages/io.github.miketoryan.cn.douyin-0.1.0.json",
-   "sha256": "e2972fd384791875d32f01fc3fdaabda1eb1e551557fde940ed21063e6296c13"
-  },
-  {
-   "id": "io.github.miketoryan.cn.ctrip",
-   "name": "携程旅行 · 广告过滤",
-   "version": "0.1.0",
-   "author": "JinSB-Fusion",
-   "description": "开屏展示与预加载。未真机验证。",
-   "section": "Apps",
-   "app": "ctrip.com",
-   "file": "packages/io.github.miketoryan.cn.ctrip-0.1.0.json",
-   "sha256": "04fb84966ec12ef0d980adfde880b8f843c19391d3a55a7d2c7a7a11ee32eb51"
-  },
-  {
-   "id": "io.github.miketoryan.cn.fliggy",
-   "name": "飞猪旅行 · 广告过滤",
-   "version": "0.1.0",
-   "author": "JinSB-Fusion",
-   "description": "第三方开屏广告。未真机验证。",
-   "section": "Apps",
-   "app": "com.taobao.travel",
-   "file": "packages/io.github.miketoryan.cn.fliggy-0.1.0.json",
-   "sha256": "e648cbe27f8588057e64449861f2f2b745d97bb3c77241adebdb24c6e29a4096"
-  },
-  {
-   "id": "io.github.miketoryan.cn.youdao",
-   "name": "有道翻译官 · 广告过滤",
-   "version": "0.1.0",
-   "author": "JinSB-Fusion",
-   "description": "首屏广告展示判断。未真机验证。",
-   "section": "Apps",
-   "app": "youdao.trans",
-   "file": "packages/io.github.miketoryan.cn.youdao-0.1.0.json",
-   "sha256": "c543995e31d51909423efb967e444fbd1eaf71c7fb162cde41d78b95db40876e"
-  },
-  {
-   "id": "io.github.miketoryan.cn.drive",
-   "name": "驾校一点通 · 广告过滤",
-   "version": "0.1.0",
-   "author": "JinSB-Fusion",
-   "description": "热启动开屏广告。未真机验证。",
-   "section": "Apps",
-   "app": "com.jiaxiao.driveAPP",
-   "file": "packages/io.github.miketoryan.cn.drive-0.1.0.json",
-   "sha256": "30820f21cee06decc22704fe0161c14b3bec7ed9a4dcc430497f05a5491e43ec"
-  },
-  {
-   "id": "io.github.miketoryan.cn.baidu",
-   "name": "百度网盘 · 通用开屏",
-   "version": "0.1.0",
-   "author": "JinSB-Fusion",
-   "description": "第三方开屏广告（通用测试）。未真机验证。可能无效或延长开屏等待。",
-   "section": "Apps",
-   "app": "com.baidu.netdisk",
-   "file": "packages/io.github.miketoryan.cn.baidu-0.1.0.json",
-   "sha256": "63bbe792f91cdfaf57b2901dd643064c92eeead49632adcb6c1440ae0b622702"
-  },
-  {
-   "id": "io.github.miketoryan.cn.quark",
-   "name": "夸克网盘 · 通用开屏",
-   "version": "0.1.0",
-   "author": "JinSB-Fusion",
-   "description": "第三方开屏广告（通用测试）。未真机验证。可能无效或延长开屏等待。",
-   "section": "Apps",
-   "app": "com.quark.clouddrive",
-   "file": "packages/io.github.miketoryan.cn.quark-0.1.0.json",
-   "sha256": "c28540b81642d20ba4c21d4071927310b4d448a0dac95520d55f5e69b21c4c5e"
-  },
-  {
-   "id": "io.github.miketoryan.cn.meitu",
-   "name": "美图秀秀 · 通用开屏",
-   "version": "0.1.0",
-   "author": "JinSB-Fusion",
-   "description": "第三方开屏广告（通用测试）。未真机验证。可能无效或延长开屏等待。",
-   "section": "Apps",
-   "app": "com.meitu.mtxx",
-   "file": "packages/io.github.miketoryan.cn.meitu-0.1.0.json",
-   "sha256": "b3422e562aa72a289da99f72ea518ef85fc282c1334c2f5f5ad4dab5cc6bcf00"
-  },
-  {
-   "id": "io.github.miketoryan.cn.telecom",
-   "name": "中国电信 · 通用开屏",
-   "version": "0.1.0",
-   "author": "JinSB-Fusion",
-   "description": "第三方开屏广告（通用测试）。未真机验证。可能无效或延长开屏等待。",
-   "section": "Apps",
-   "app": "CtClient",
-   "file": "packages/io.github.miketoryan.cn.telecom-0.1.0.json",
-   "sha256": "debae5be48a58f3a4b5ecf3553b52a426e05f2ba37ac6602b7ae74fed9ca5633"
+   "file": "packages/io.github.miketoryan.cn.douyin-0.1.1.json",
+   "sha256": "7c0f5a12956660d5b1696758bd5b53cda334024236bd031ffde9cdff7ea040eb"
   }
  ]
 }
