@@ -148,13 +148,13 @@
   {
    "id": "io.github.miketoryan.cn.wxconfirm",
    "name": "微信 · 防误触（测试版）",
-   "version": "0.1.2",
+   "version": "0.1.3",
    "author": "JinSB-Fusion",
    "app": "com.tencent.xin",
    "section": "Apps",
-   "description": "拍一拍新增布尔返回类型支持。三个子开关默认关，未覆盖的操作仍会直接执行。先看启动日志 [防误触 012]，不必实际拍人或拨号。",
-   "file": "packages/io.github.miketoryan.cn.wxconfirm-0.1.2.json",
-   "sha256": "238ac76b6c16d24534f1d24eb0bddfceb70e026c9e6bf813c963e170279ece6b"
+   "description": "已有拍一拍未拦截反馈，勿依赖本版防误触。可单独测试微信弹窗，无需拍人或拨号。",
+   "file": "packages/io.github.miketoryan.cn.wxconfirm-0.1.3.json",
+   "sha256": "08aacc5d072e4f7c6b998b00ac353e871810ccf2d8816c085422ef594db5495f"
   }
  ]
 }
