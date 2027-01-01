@@ -147,14 +147,14 @@
   },
   {
    "id": "io.github.miketoryan.cn.wxconfirm",
-   "name": "微信 · 防误触（测试版）",
-   "version": "0.1.0",
+   "name": "微信 · 防误触（兼容性检查）",
+   "version": "0.1.1",
    "author": "JinSB-Fusion",
    "app": "com.tencent.xin",
    "section": "Apps",
-   "description": "拍一拍、语音、视频分别默认关闭。仅部分入口，未覆盖处仍可直接拨出。允许一次后须在 5 秒内重复原操作。仅限知情联系人测试。",
-   "file": "packages/io.github.miketoryan.cn.wxconfirm-0.1.0.json",
-   "sha256": "3a548e6335e14d8283e8111be251ce8a641978afd45ff6ebba1559ade3a16086"
+   "description": "拍一拍已有直接发送反馈，通话未验证。三项默认关。请先保持关闭，启动后查看 [防误触 011]，无需拨打或拍一拍。",
+   "file": "packages/io.github.miketoryan.cn.wxconfirm-0.1.1.json",
+   "sha256": "71387557de9794e260b410f5fb8f6959daa2db2f300e5b67bc186e8304b075f8"
   }
  ]
 }

@@ -1,3 +1,7 @@
+# 防误触 0.1.1 兼容性检查
+
+0.1.0 的测试模拟了候选入口存在的情况，没有验证微信实际走这些入口。0.1.1 保持动作逻辑不变。启动、切换插件或改变设置时只记录选项状态、匹配数和固定原因，不输出异常原文、联系人及聊天内容。已模拟组件不可用、入口未匹配、返回值不兼容、回调不可用、类型检查异常与登记失败。尚未真机验证。
+
 # 微信防误触 0.1.0 测试记录
 
 - 参考 [WeChatLite](https://github.com/boshao1996/jinsb-wechatlite/blob/main/source/tweaks/WeChatLite/tweak.js) 的候选入口，并对照 [0.1 分支版本](https://github.com/pgttnjrdyz-hue/jinsb-wechatlite/blob/main/packages/com.boshao.wechatlite-0.1.json)。两者都有延迟调用原操作的风险。对照 [JinSB 2.6.0](https://github.com/34306/jinsb/blob/2.6.0/jinsb/resident.js#L400-L412)，改成只放行用户新发起的一次同步操作。
