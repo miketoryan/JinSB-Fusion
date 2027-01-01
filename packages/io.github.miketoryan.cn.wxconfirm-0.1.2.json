@@ -1,0 +1,38 @@
+{
+ "id": "io.github.miketoryan.cn.wxconfirm",
+ "name": "微信 · 防误触（测试版）",
+ "version": "0.1.2",
+ "author": "JinSB-Fusion",
+ "app": "com.tencent.xin",
+ "section": "应用",
+ "description": "拍一拍新增布尔返回类型支持。三个子开关默认关，未覆盖的操作仍会直接执行。先看启动日志 [防误触 012]，不必实际拍人或拨号。",
+ "prefs": [
+  {
+   "kind": "note",
+   "title": "拍一拍新增布尔返回类型支持。三个子开关默认关，未覆盖的操作仍会直接执行。先看启动日志 [防误触 012]，不必实际拍人或拨号。"
+  },
+  {
+   "kind": "note",
+   "title": "匹配不代表已拦截。弹窗选「允许一次」后，5 秒内对同一对象重复操作。仅与知情联系人测试。"
+  },
+  {
+   "kind": "switch",
+   "key": "pat",
+   "title": "拍一拍确认",
+   "default": false
+  },
+  {
+   "kind": "switch",
+   "key": "voice",
+   "title": "语音通话确认",
+   "default": false
+  },
+  {
+   "kind": "switch",
+   "key": "video",
+   "title": "视频通话确认",
+   "default": false
+  }
+ ],
+ "script": "// JinSB-Fusion 0.1.2. UI confirmation only. No deferred calls to WeChat.\n(function () {\n  if (typeof callback !== \"function\" || typeof after !== \"function\") {\n    log(\"[防误触 012] 当前引擎不支持确认，三项均无保护\");\n    return;\n  }\n  const titles = {pat:\"拍一拍\", voice:\"语音通话\", video:\"视频通话\"};\n  let pending = null, pauseUntil = 0;\n  const reset = () => { pending = null; pauseUntil = 0; };\n  const reasons = [];\n  function report(active) {\n    const val = key => !active ? \"插件关闭\" : pref(key) ? \"开\" : \"关\";\n    log(\"[防误触 012] 拍一拍=\" + val(\"pat\") + \"，候选匹配=\" + pat + \"/2，\" +\n      reasons.join(\"/\") + \"；语音=\" + val(\"voice\") + \"(\" + voice + \")，视频=\" + val(\"video\") +\n      \"(\" + video + \")。匹配数不代表已拦截，未覆盖操作会直接执行。\");\n  }\n  function later(token, seconds) {\n    after(seconds, () => {\n      if (pending && pending.token === token && Date.now() >= pending.until) pending = null;\n    });\n  }\n  function action(token, allow) {\n    return callback(() => {\n      const p = pending;\n      if (!p || p.token !== token || p.ready) return;\n      const now = Date.now();\n      if (!allow || now >= p.until || now < p.start) { pending = null; return; }\n      p.ready = true;\n      p.start = now;\n      p.until = now + 5000;\n      later(token, 5.05);\n    });\n  }\n  function ask(vc, kind, token) {\n    const alert = cls(\"UIAlertController\").alertControllerWithTitle_message_preferredStyle_(\n      \"确认\" + titles[kind] + \"？\", \"请在 12 秒内选择。允许后，在 5 秒内对同一对象再操作一次。此处不会直接执行。\", 1);\n    const button = cls(\"UIAlertAction\");\n    alert.addAction_(button.actionWithTitle_style_handler_(\"取消\", 1, action(token, false)));\n    alert.addAction_(button.actionWithTitle_style_handler_(\"允许一次\", 0, action(token, true)));\n    vc.presentViewController_animated_completion_(alert, 1, null);\n  }\n  function currentScreen() {\n    const w = cls(\"UIApplication\").sharedApplication().keyWindow();\n    let v = w && w.rootViewController();\n    for (let i = 0; v && i < 12; i++) {\n      let next = v.presentedViewController();\n      if (!next && v.isKindOfClass_(cls(\"UINavigationController\"))) next = v.visibleViewController();\n      if (!next && v.isKindOfClass_(cls(\"UITabBarController\"))) next = v.selectedViewController();\n      if (!next) return v;\n      v = next;\n    }\n    return null;\n  }\n  function recipient(vc) {\n    for (const sel of [\"GetContact\", \"getContact\", \"m_contact\"]) {\n      try {\n        if (!vc.respondsToSelector_(sel)) continue;\n        const contact = vc.call(sel);\n        const id = contact && contact.m_nsUsrName();\n        if (typeof id === \"string\" && id) return id;\n      } catch (_) {}\n    }\n    return null;\n  }\n  function permit(kind, sel, self, args) {\n    const now = Date.now();\n    if (now < pauseUntil) return false;\n    if (pending && (now >= pending.until || now < pending.start)) pending = null;\n    if (pending && !pending.ready) return false;\n    if (!cls(\"NSThread\").isMainThread()) { reset(); log(\"防误触：非界面操作，已取消\"); return false; }\n    const vc = currentScreen();\n    if (!vc || vc.isKindOfClass_(cls(\"UIAlertController\"))) { reset(); return false; }\n    const pat = kind === \"pat\";\n    const who = pat ? args[0] : recipient(self);\n    const group = pat && args.length === 3 ? args[1] : null;\n    if (typeof who !== \"string\" || !who || (group != null && typeof group !== \"string\")) {\n      reset(); log(\"防误触：无法核对对象，已取消\"); return false;\n    }\n    const key = JSON.stringify([kind, sel, vc.hash(), self.hash(), who, group]);\n    if (pending && pending.key === key) {\n      if (now - pending.start < 350) return false;\n      pending = null;\n      pauseUntil = now + 1500;\n      return true;\n    }\n    const token = {};\n    pending = {token, key, start:now, until:now+12000, ready:false};\n    later(token, 12.05);\n    ask(vc, kind, token);\n    return false;\n  }\n  function register(name, sel, kind) {\n    function result(count, reason) {\n      if (kind === \"pat\") reasons.push(reason);\n      return count;\n    }\n    let phase = \"检查异常\";\n    try {\n      const c = cls(name);\n      if (!c) return result(0, \"组件不可用\");\n      if (!c.instancesRespondToSelector_(sel)) return result(0, \"入口未匹配\");\n      phase = \"类型检查异常\";\n      const sig = c.instanceMethodSignatureForSelector_(sel);\n      if (!sig) return result(0, \"无法确认类型\");\n      const length = Number(sig.methodReturnLength());\n      let cancelled, status = \"已登记(无返回值)\";\n      if (length !== 0) {\n        if (kind !== \"pat\") return result(0, \"返回值不兼容\");\n        phase = \"无法识别返回类型\";\n        const encoding = sig.call(\"_typeString\");\n        const code = typeof encoding === \"string\" ? encoding.replace(/^[rnNoORVAj]+/, \"\").charAt(0) : \"\";\n        // Only a confirmed BOOL. A byte count alone cannot distinguish char from bool.\n        if (code !== \"B\" || length !== 1) {\n          const category = code && \"BcCsSiIlLqQfd@^*#:\".includes(code) ? code : \"未知\";\n          return result(0, \"已跳过(\" + category + \")\");\n        }\n        cancelled = false;\n        status = \"已登记(布尔)\";\n      }\n      phase = \"注册异常\";\n      return hook(name, sel, (self, orig, ...args) => {\n        if (!pref(kind)) return orig(...args);\n        let ok = false;\n        try { ok = permit(kind, sel, self, args); }\n        catch (_) { reset(); log(\"防误触：确认异常，已取消\"); }\n        if (ok) return orig(...args);\n        return cancelled;\n      }) ? result(1, status) : result(0, \"登记失败\");\n    } catch (_) { return result(0, phase); }\n  }\n  let pat = 0, voice = 0, video = 0;\n  for (const s of [\"sendPatToUser:inGroup:scene:\", \"sendPatToUser:scene:\"])\n    pat += register(\"SendPatMgr\", s, \"pat\");\n  for (const c of [\"BaseMsgContentViewController\",\"ChatRoomInfoViewController\",\"ContactInfoViewController\"]) {\n    for (const kind of [\"voice\",\"video\"]) {\n      const title = kind === \"voice\" ? \"Voice\" : \"Video\";\n      const n = register(c, \"open\"+title+\"Call\", kind) ||\n                register(c, \"on\"+title+\"CallButtonClicked:\", kind);\n      if (kind === \"voice\") voice += n; else video += n;\n    }\n  }\n  onSwitch(active => { reset(); report(active); });\n  onPrefs(() => { reset(); report(true); });\n  report(true);\n})();"
+}
