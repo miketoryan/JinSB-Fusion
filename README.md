@@ -1,6 +1,6 @@
 # JinSB-Fusion
 
-只维护微信、小红书、微博、抖音。四款均为测试版，已移除所有开屏过滤。未在 iPhone 真机验证。
+维护微信、小红书、微博、抖音和美区 TikTok。五款均为测试版，已移除所有开屏过滤。未在 iPhone 真机验证。
 
 ## 更新
 
@@ -23,6 +23,7 @@ https://raw.githubusercontent.com/miketoryan/JinSB-Fusion/main/
 
 ## 其他应用
 
+- TikTok US Lite 0.1.0 适用于美区 `com.zhiliaoapp.musically`，尝试过滤 For You 推荐流广告。
 - 小红书 0.2.0 保留首页固定广告位、视频中插、搜索和评论区过滤。
 - 微博 0.1.0 保留首页刷新和视频广告过滤。
 - 抖音 0.1.1 保留推荐流过滤。接口注册抛错时跳过。

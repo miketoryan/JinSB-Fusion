@@ -1,0 +1,18 @@
+{
+ "id": "io.github.miketoryan.tiktokuslite",
+ "name": "TikTok US Lite",
+ "version": "0.1.0",
+ "author": "JinSB-Fusion",
+ "description": "美区 TikTok 推荐流广告过滤（测试版，未真机验证）",
+ "section": "Apps",
+ "app": "com.zhiliaoapp.musically",
+ "prefs": [
+  {
+   "key": "noads",
+   "title": "过滤推荐流广告",
+   "kind": "switch",
+   "default": true
+  }
+ ],
+ "script": "// API reference: https://github.com/34306/jinsb/tree/2.3.2/source/tweaks/TikTokLite\nfunction reduceFeed(response) {\n  if (!response || !pref(\"noads\")) return;\n  const items = response.awemeList();\n  if (!Array.isArray(items)) return;\n  const result = [];\n  for (const item of items) {\n    const flag = item.isAds();\n    if (flag !== true && flag !== 1) result.push(item);\n  }\n  const count = items.length - result.length;\n  if (count && result.length) {\n    response.setAwemeList_(result);\n    log(\"[TT-US] removed=\" + count);\n  }\n}\nhook(\"AWEHotListDataController\", \"handleResponseModel:pullType:pullSuccess:\", function(owner, forward, response, mode, success) {\n  try { reduceFeed(response); }\n  catch (_) { log(\"[TT-US] skipped incompatible response\"); }\n  finally { forward(response, mode, success); }\n});\n"
+}

@@ -1,6 +1,6 @@
 {
  "name": "JinSB-Fusion",
- "description": "微信、小红书、微博、抖音 · 测试版",
+ "description": "微信、小红书、微博、抖音、美区 TikTok · 测试版",
  "packages": [
   {
    "id": "io.github.miketoryan.cn.wechat",
@@ -45,6 +45,17 @@
    "app": "com.ss.iphone.ugc.Aweme",
    "file": "packages/io.github.miketoryan.cn.douyin-0.1.1.json",
    "sha256": "7c0f5a12956660d5b1696758bd5b53cda334024236bd031ffde9cdff7ea040eb"
+  },
+  {
+   "id": "io.github.miketoryan.tiktokuslite",
+   "name": "TikTok US Lite",
+   "version": "0.1.0",
+   "author": "JinSB-Fusion",
+   "description": "美区 TikTok 推荐流广告过滤（测试版，未真机验证）",
+   "section": "Apps",
+   "app": "com.zhiliaoapp.musically",
+   "file": "packages/io.github.miketoryan.tiktokuslite-0.1.0.json",
+   "sha256": "f561c77ac2d69177fdecaf7000cef6b59c82b73892eae47d1ebc0652e0bda02b"
   }
  ]
 }
