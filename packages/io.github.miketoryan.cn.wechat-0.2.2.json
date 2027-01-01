@@ -1,0 +1,16 @@
+{
+ "id": "io.github.miketoryan.cn.wechat",
+ "name": "微信 · 增强（已停用，请移除）",
+ "version": "0.2.2",
+ "app": "com.tencent.xin",
+ "section": "应用",
+ "author": "JinSB-Fusion",
+ "script": "void 0;",
+ "prefs": [
+  {
+   "kind": "note",
+   "title": "仅供旧版 0.2.0 / 0.2.1 用户停用整合包。无功能，新用户无需安装。退出微信后生效，可直接左滑移除。"
+  }
+ ],
+ "description": "仅供旧版 0.2.0 / 0.2.1 用户停用整合包。无功能，新用户无需安装。退出微信后生效，可直接左滑移除。"
+}
