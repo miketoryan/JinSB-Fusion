@@ -5,13 +5,13 @@
   {
    "id": "io.github.miketoryan.cn.wechat",
    "name": "微信 · 增强",
-   "version": "0.2.0",
+   "version": "0.2.1",
    "author": "JinSB-Fusion",
-   "description": "防撤回、语音转发入口、朋友圈原图、双侧滑动返回（四项默认关闭），保留公众号、朋友圈、视频号广告过滤。实验版。",
+   "description": "点插件名称设置四项增强（默认关）。长按语音调用微信原生转发，不能保证送达。支持本地状态检查。",
    "section": "Apps",
    "app": "com.tencent.xin",
-   "file": "packages/io.github.miketoryan.cn.wechat-0.2.0.json",
-   "sha256": "961ae8957207c435ffb347d55042a3976124b9e846ce75b1ea1562aad4ba94c8"
+   "file": "packages/io.github.miketoryan.cn.wechat-0.2.1.json",
+   "sha256": "f19ffb8afa141ab88586daf615cf63becead1630b30c3ac0825edd0df67785fd"
   },
   {
    "id": "io.github.miketoryan.cn.xhs",

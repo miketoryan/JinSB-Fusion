@@ -1,0 +1,60 @@
+{
+ "id": "io.github.miketoryan.cn.wechat",
+ "name": "微信 · 增强",
+ "version": "0.2.1",
+ "author": "JinSB-Fusion",
+ "description": "点插件名称设置四项增强（默认关）。长按语音调用微信原生转发，不能保证送达。支持本地状态检查。",
+ "section": "Apps",
+ "app": "com.tencent.xin",
+ "prefs": [
+  {
+   "key": "retain",
+   "title": "防撤回（可能影响自己的撤回）",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "voice",
+   "title": "语音转发（仅微信原生流程）",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "photo",
+   "title": "朋友圈原图（开启后持续生效）",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "edge",
+   "title": "双侧返回（保留原生左侧，新增右侧）",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "ad0",
+   "title": "公众号广告卡片",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "ad2",
+   "title": "朋友圈广告过期标记",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "ad3",
+   "title": "视频号广告有效性",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "diag",
+   "kind": "switch",
+   "title": "本机状态日志（不含消息内容）",
+   "default": true
+  }
+ ],
+ "script": "(function () {\n  try { if (pref(\"diag\")) log(\"[WX021] start\"); } catch (_) {}\n  const controls = [];\n  let active = true;\n  function add(key, target, method, value) {\n    try {\n      const toggle = always(target, method, value);\n      if (typeof toggle === \"function\") controls.push([key, toggle]);\n    } catch (_) {}\n  }\n  add(\"ad0\", \"+BrandTLCanvasCardMgr\", \"isAdRequestOpen\", 0);\n  add(\"ad0\", \"+BrandTLCanvasCardMgr\", \"isAdCardOpen\", 0);\n  add(\"ad0\", \"BrandTLFlutterViewController\", \"enableAd\", 0);\n  add(\"ad2\", \"WCAdvertiseInfo\", \"adExpired\", 1);\n  add(\"ad3\", \"WCAdFinderInfo\", \"isValid\", 0);\n  function enabled(key) {\n    try { return active && !!pref(key); } catch (_) { return false; }\n  }\n  const seen = new Set();\n  function report(value) {\n    if (!enabled(\"diag\") || seen.has(value)) return;\n    seen.add(value);\n    try { log(\"[WX021] \" + value); } catch (_) {}\n  }\n  const pending = [];\n  function register(c, m, fn) {\n    try { return !!hook(c, m, fn); } catch (_) { return false; }\n  }\n\n  function attach(c,m,fn) {\n    if (register(c,m,fn)) return true;\n    pending.push([c,m,fn]);\n    return false;\n  }\n  function retry() {\n    for (let i=pending.length-1;i>=0;i--) {\n      if (register(...pending[i])) pending.splice(i,1);\n    }\n    updateRecall();\n    report(\"unmatched=\" + pending.length);\n    for (const item of pending) report(\"missing \" + item[0] + \".\" + item[1]);\n  }\n  // Prevent the local recall event without parsing any chat body.\n  let resumeAt = 0;\n  let recall;\n  function updateRecall() {\n    try {\n      const want = enabled(\"retain\") && Date.now() >= resumeAt;\n      if (want && !recall) {\n        for (const name of [\"MessageRevokeMgr\",\"CMessageMgr\"]) {\n          try {\n            const type = cls(name);\n            if (!type || !type.instancesRespondToSelector_(\"onRevokeMsg:\")) continue;\n            const control = always(name, \"onRevokeMsg:\", 0);\n            if (typeof control !== \"function\") continue;\n            recall = control;\n            report(\"recall candidate=\" + name);\n            break;\n          } catch (_) {}\n        }\n        if (!recall) report(\"recall unavailable\");\n      }\n      if (typeof recall === \"function\") recall(want);\n    } catch (_) {}\n  }\n  function ownRecall(self, original, ...args) {\n    if (enabled(\"retain\")) {\n      resumeAt = Date.now() + 5000;\n      updateRecall();\n      try { after(5.1, updateRecall); } catch (_) { resumeAt = 0; updateRecall(); }\n    }\n    return original(...args);\n  }\n  for (const manager of [\"CMessageMgr\", \"MessageRevokeMgr\"]) {\n    attach(manager, \"RevokeMsg:MsgWrap:Counter:\", ownRecall);\n    attach(manager, \"RevokeMsg:MsgWrap:Counter:revokeTicket:viewController:\", ownRecall);\n  }\n\n  // Use the native forward action only. No recipient lookup, resend or audio copy.\n  function voiceCell(cell) {\n    if (!enabled(\"voice\")) return false;\n    try {\n      if (cell.isKindOfClass_(cls(\"VoiceMessageCellView\"))) return true;\n    } catch (_) {}\n    try { return !!cell.viewModel().messageWrap().IsVoiceMsg(); } catch (_) { return false; }\n  }\n  attach(\"CMessageWrap\", \"IsMsgBubbleForbidForward\", (msg, original) => {\n    try { if (enabled(\"voice\") && msg.IsVoiceMsg()) return 0; } catch (_) {}\n    return original();\n  });\n  attach(\"BaseMessageCellView\", \"canShowForwardMenuItem\", (cell, original) =>\n    voiceCell(cell) ? 1 : original());\n  attach(\"BaseMessageCellView\", \"canPerformAction:withSender:\", (cell, original, action, sender) =>\n    String(action) === \"onForward:\" && voiceCell(cell) ? 1 : original(action, sender));\n  function menu(cell, original, ...args) {\n    let rows = original(...args);\n    if (!voiceCell(cell)) return rows;\n    report(\"voice menu\");\n    if (rows == null && !args.length) rows = [];\n    if (!Array.isArray(rows)) return rows;\n    try {\n      for (const item of rows) {\n        try { if (String(item.action()) === \"onForward:\") return rows; } catch (_) {}\n        try { if (String(item.title()).includes(\"转发\")) return rows; } catch (_) {}\n      }\n      let entry;\n      try { entry = cell.forwardMenuItem(); } catch (_) {}\n      if (!entry) entry = cls(\"UIMenuItem\").alloc().initWithTitle_action_(\"转发\", \"onForward:\");\n      if (entry) return rows.concat([entry]);\n    } catch (_) {}\n    return rows;\n  }\n  for (const cell of [\"BaseMessageCellView\", \"VoiceMessageCellView\"]) attach(cell, \"operationMenuItems\", menu);\n  attach(\"BaseMessageCellView\", \"filteredMenuItems:\", menu);\n\n  // Only change picker capabilities while Moments constructs its picker.\n  let building = 0;\n  for (const method of [\"showImagePicker:\", \"showImagePicker:showsCameraButtonInPicker:showsCameraButtonAtBottom:shareInfo:\"]) {\n    attach(\"WCTimeLineViewController\", method, (self,orig,...args)=>{\n      if (!enabled(\"photo\")) return orig(...args);\n      building++;\n      report(\"moments picker\");\n      try { return orig(...args); } finally { building--; }\n    });\n  }\n  for (const entry of [[\"MMImagePickerManagerOptionObj\",\"canSendOriginalImage\"],[\"MMImagePickerController\",\"canSendOriginImage\"]]) {\n    attach(entry[0],entry[1],(self,orig)=>building && enabled(\"photo\") ? 1 : orig());\n  }\n  for (const method of [\"getImagePickerControllerWithOptionObj:\",\"getImagePickerFromPhotoLibraryWithOptionObj:withManager:\",\"showWithOptionObj:inViewController:\"]) {\n    attach(\"+MMImagePickerManager\",method,(self,orig,opt,...args)=>{\n      if (building && enabled(\"photo\") && opt) {\n        try { opt.setCanSendOriginalImage_(1); } catch (_) {}\n      }\n      return orig(opt,...args);\n    });\n  }\n  attach(\"WCMomentImageUploadHelper\", \"compressImage:quality:\", (self, original, image, quality) =>\n    image && enabled(\"photo\") ? (report(\"compression skipped\"),image) : original(image, quality));\n  attach(\"MMAssetTimeLineConfig\", \"shouldCompressLongImage\", (self, original) =>\n    enabled(\"photo\") ? 0 : original());\n\n  // A right-edge recognizer requests a normal UIKit refresh. No delegate replacement.\n  const tag = \"JinSBFusion.WeChat.RightEdge.v1\";\n  const action = \"setNeedsUpdateOfHomeIndicatorAutoHidden\";\n  function ours(g) {\n    try { return String(g.name()) === tag; } catch (_) { return false; }\n  }\n  function find(view) {\n    const gestures = view.gestureRecognizers() || [];\n    for (const g of gestures) if (ours(g)) return g;\n    return null;\n  }\n  function install(nav) {\n    if (!enabled(\"edge\")) return;\n    try {\n      const view = nav.view();\n      if (!view || find(view) || !nav.respondsToSelector_(action)) return;\n      const pan = cls(\"UIScreenEdgePanGestureRecognizer\").alloc().initWithTarget_action_(nav, action);\n      pan.setEdges_(8);\n      pan.setName_(tag);\n      pan.setCancelsTouchesInView_(0);\n      view.addGestureRecognizer_(pan);\n      report(\"edge attached\");\n    } catch (_) {}\n  }\n  let moving = false, lastPop = -1000;\n  function check(nav) {\n    if (moving || !enabled(\"edge\")) return;\n    try {\n      if (!nav.isKindOfClass_(cls(\"UINavigationController\")) || !nav.isViewLoaded()) return;\n      const pan = find(nav.view());\n      if (!pan || Number(pan.state()) !== 3) return;\n      const delta = pan.translationInView_(nav.view());\n      if (!(delta[0] <= -55 && -delta[0] > Math.abs(delta[1]))) return;\n      if (nav.presentedViewController() || nav.transitionCoordinator()) return;\n      const stack = nav.viewControllers();\n      if (Date.now() - lastPop < 500 || !stack || !(stack.length > 1) || !nav.interactivePopGestureRecognizer().isEnabled()) return;\n      lastPop = Date.now();\n      moving = true;\n      try { nav.popViewControllerAnimated_(1); } finally { moving = false; }\n    } catch (_) {}\n  }\n  attach(\"UIViewController\", action, (vc, original) => {\n    const result = original();\n    check(vc);\n    return result;\n  });\n  {\n    attach(\"UIViewController\",\"viewDidAppear:\",(vc,orig,animated)=>{\n      const result=orig(animated);\n      if (enabled(\"edge\")) {\n        try { const nav=vc.navigationController(); if (nav) install(nav); } catch (_) {}\n      }\n      return result;\n    });\n    for (const c of [\"UINavigationController\", \"MMUINavigationController\"]) {\n      for (const m of [\"viewDidAppear:\", \"pushViewController:animated:\"]) {\n        attach(c, m, (nav, original, ...args) => {\n          const result = original(...args);\n          install(nav);\n          return result;\n        });\n      }\n    }\n  }\n  function sync() {\n    seen.clear();\n    report(\"retain voice photo edge=\" + [\"retain\",\"voice\",\"photo\",\"edge\"].map(k=>enabled(k)?1:0).join(\"\"));\n    updateRecall();\n    for (const pair of controls) {\n      let enabled = false;\n      try { enabled = active && !!pref(pair[0]); } catch (_) {}\n      try { pair[1](enabled); } catch (_) {}\n    }\n  }\n  onPrefs(sync);\n  onSwitch(function (on) { active = !!on; sync(); });\n  sync();\n  try { after(2,retry); after(8,retry); } catch (_) {}\n})();\n"
+}
