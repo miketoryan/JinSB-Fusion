@@ -1,25 +1,14 @@
-# 当前版本审查
+# 微信原包核查记录
 
-本轮重新编写微信增强逻辑。参考 [JinSB 接口](https://github.com/34306/jinsb/tree/main/source_template) 及 [John Herry](https://github.com/minhdepzai11200-hash/John-Herry-Repo) 的以下包，未嵌入上游完整脚本。
+旧版整合插件注入后有黑屏反馈，未确认具体原因。已撤下旧包，原包也可能与当前微信、iOS 或 JinSB 版本不兼容。
 
-- local.wechat.antirevoke 1.1
-- cn.yy.antirevoke 3.1
-- my.source.momentsoriginal 2.2
-- my.source.wechatswipeback 1.3
-- my.source.wechatvoiceforward 2.0
+下列链接固定到 [John Herry 收录版本](https://github.com/minhdepzai11200-hash/John-Herry-Repo/tree/f4ebbd0315b2796ce804e9a1e01e4c5dd9017bc2)。仅确认与该仓库原文件一致，无法证明与作者最初发布的文件一致。未改脚本、开关或安装包。索引使用完整下载地址，保留上游 SHA-256。已检查包标识、版本、应用标识、校验值和 JavaScript 语法。未执行这些脚本，未真机测试或抓包。
 
-四款国内应用脚本均未发现主动联网、动态下载执行、直接读写文件、剪贴板或定位操作。插件在应用进程内运行，静态检查不构成隔离或安全保证，未审计微信自身的联网行为。
+- [朋友圈原图 2.2](https://github.com/minhdepzai11200-hash/John-Herry-Repo/blob/f4ebbd0315b2796ce804e9a1e01e4c5dd9017bc2/packages/my.source.momentsoriginal-2.2.json)　改变朋友圈选图及图片压缩行为。
+- [防撤回提示 1.1.1](https://github.com/minhdepzai11200-hash/John-Herry-Repo/blob/f4ebbd0315b2796ce804e9a1e01e4c5dd9017bc2/packages/my.source.wechatantirevoke-1.1.1.json)　会读取消息并在本地显示撤回内容。
+- [双侧滑动返回 1.3](https://github.com/minhdepzai11200-hash/John-Herry-Repo/blob/f4ebbd0315b2796ce804e9a1e01e4c5dd9017bc2/packages/my.source.wechatswipeback-1.3.json)　保留左侧原生手势，右侧新增返回手势，可能冲突。
+- [语音转发 2.0](https://github.com/minhdepzai11200-hash/John-Herry-Repo/blob/f4ebbd0315b2796ce804e9a1e01e4c5dd9017bc2/packages/my.source.wechatvoiceforward-2.0.json)　会复制音频、调用微信重发并记录收件标识，谨慎安装。
 
-- 防撤回控制本地事件，不解析聊天正文，不存副本，不保证跨设备同步。请尊重对方撤回意愿。
-- 语音菜单判断消息类型，不提取音频、不记录接收人、不代发或自动重试。微信可能拒绝转发。转发前请确认对方同意。
-- 原图调整朋友圈创建选图器时的原图选项及压缩处理，不主动读取相册或修改元数据。发布前注意图片细节和位置隐私。
-- 右滑和左滑可能与其他手势冲突。新增手势只对带专用名称的右边缘识别器检查方向及距离，关闭后重启微信可移除手势。
-- 本地模拟覆盖开关、自己撤回时临时放行、语音菜单去重、非语音放行、图片处理、右边缘返回、短滑及根页保护、抖音列表和注册异常。四个包均核对 SHA-256。未验证原生接口签名、安装、实际送达、服务端图片处理或账号风险。
+防撤回默认显示原文，可在插件设置中关闭 showContent。语音转发会在微信内进行本地文件读写和重发，可能在日志中留下会话标识。不要分享原始日志。原包可能输出设备或运行信息。静态筛查未见直接 HTTP 外发调用，不代表脚本安全或不会经微信发送数据。请尊重消息发送者的隐私。
 
-## 美区 TikTok
-
-恢复原版 TikTok US Lite 0.1.0，核对历史文件和 SHA-256。插件仅记录本地过滤数量或固定异常提示，未真机验证。
-
-## 微信 0.2.1
-
-加入可关闭的本机状态日志，默认开启。只输出固定版本、开关状态、接口名与功能触发标记，不输出消息、联系人、图片、语音或异常原文。注册失败时在第 2 秒与第 8 秒重试。防撤回先检查方法是否存在，再选择候选入口。候选入口存在并不保证执行成功。菜单和原图选项仍受微信版本限制，原生转发未验证送达。模拟测试不能验证原生运行时。
+其余四款应用沿用原版本，历史审查见[此前记录](https://github.com/miketoryan/JinSB-Fusion/blob/3859649a2e578a97969e12c7acaa523d3ea874f5/REVIEW.md)。
