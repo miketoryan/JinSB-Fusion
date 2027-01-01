@@ -1,50 +1,50 @@
 {
  "name": "JinSB-Fusion",
- "description": "微信原包独立选装 · 先移除旧微信增强 · 小红书、微博、抖音、美区 TikTok",
+ "description": "微信中文版独立选装 · 先移除旧微信增强 · 小红书、微博、抖音、美区 TikTok",
  "packages": [
   {
    "id": "my.source.momentsoriginal",
    "name": "微信 · 朋友圈原图",
    "author": "QQ127",
-   "version": "2.2",
+   "version": "2.2-zh1",
    "app": "com.tencent.xin",
    "section": "Apps",
-   "description": "改变朋友圈选图及图片压缩行为。 John Herry 收录原包，未真机验证。",
-   "file": "https://raw.githubusercontent.com/minhdepzai11200-hash/John-Herry-Repo/f4ebbd0315b2796ce804e9a1e01e4c5dd9017bc2/packages/my.source.momentsoriginal-2.2.json",
-   "sha256": "01809f4f7effefa14cf47da127d49364a789236aa03159a7e6e8a17ced8f97ec"
+   "description": "改变朋友圈选图及图片压缩行为。 John Herry 收录版，中文界面，未真机验证。",
+   "file": "packages/my.source.momentsoriginal-2.2-zh1.json",
+   "sha256": "e840eef5e7ce06be2249a2391faaa1bd895b11b86118a154fb06b8abb47cc1e6"
   },
   {
    "id": "my.source.wechatantirevoke",
    "name": "微信 · 防撤回提示",
    "author": "QQ127",
-   "version": "1.1.1",
+   "version": "1.1.1-zh1",
    "app": "com.tencent.xin",
    "section": "Apps",
-   "description": "会读取消息并在本地显示撤回内容。 John Herry 收录原包，未真机验证。",
-   "file": "https://raw.githubusercontent.com/minhdepzai11200-hash/John-Herry-Repo/f4ebbd0315b2796ce804e9a1e01e4c5dd9017bc2/packages/my.source.wechatantirevoke-1.1.1.json",
-   "sha256": "fc920f734290b67fe5da0a0577e287e9d436505473f3e8316db44fa4fbc888c9"
+   "description": "会读取消息并在本地显示撤回内容。 John Herry 收录版，中文界面，未真机验证。",
+   "file": "packages/my.source.wechatantirevoke-1.1.1-zh1.json",
+   "sha256": "7ff2fe00d7a66ecb5879b0638d2040d6c8d80484df1856c872362898f42c62f5"
   },
   {
    "id": "my.source.wechatswipeback",
    "name": "微信 · 双侧滑动返回",
    "author": "QQ127",
-   "version": "1.3",
+   "version": "1.3-zh1",
    "app": "com.tencent.xin",
    "section": "Apps",
-   "description": "保留左侧原生手势，右侧新增返回手势，可能冲突。 John Herry 收录原包，未真机验证。",
-   "file": "https://raw.githubusercontent.com/minhdepzai11200-hash/John-Herry-Repo/f4ebbd0315b2796ce804e9a1e01e4c5dd9017bc2/packages/my.source.wechatswipeback-1.3.json",
-   "sha256": "068f9cea4f71af77c4208a27afe9ace6aca0c7d30d6e6a6a299f5db6f78b084b"
+   "description": "保留左侧原生手势，右侧新增返回手势，可能冲突。 John Herry 收录版，中文界面，未真机验证。",
+   "file": "packages/my.source.wechatswipeback-1.3-zh1.json",
+   "sha256": "b54d77eca03e2d5dd4da0e97f1e25c19a891033a2d4caec016292ea5b524bad1"
   },
   {
    "id": "my.source.wechatvoiceforward",
    "name": "微信 · 语音转发",
    "author": "QQ127",
-   "version": "2.0",
+   "version": "2.0-zh1",
    "app": "com.tencent.xin",
    "section": "Apps",
-   "description": "会复制音频、调用微信重发并记录收件标识，谨慎安装。 John Herry 收录原包，未真机验证。",
-   "file": "https://raw.githubusercontent.com/minhdepzai11200-hash/John-Herry-Repo/f4ebbd0315b2796ce804e9a1e01e4c5dd9017bc2/packages/my.source.wechatvoiceforward-2.0.json",
-   "sha256": "1f53e4657e6e9fcc195c52731ac5627404f7388905997fa77d66bcc5337fa385"
+   "description": "会复制音频、调用微信重发并记录收件标识，谨慎安装。 John Herry 收录版，中文界面，未真机验证。",
+   "file": "packages/my.source.wechatvoiceforward-2.0-zh1.json",
+   "sha256": "d47f01cc1468d95dd3d413c29c046f01efb16c2c0f56d982754eaa3fa95bb445"
   },
   {
    "id": "io.github.miketoryan.cn.xhs",
