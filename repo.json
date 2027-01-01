@@ -1,6 +1,6 @@
 {
  "name": "JinSB-Fusion",
- "description": "微信中文版独立选装 · 先移除旧微信增强 · 小红书、微博、抖音、美区 TikTok",
+ "description": "微信独立选装 · Instagram · Spotify · 小红书 · 微博 · 抖音 · 美区 TikTok",
  "packages": [
   {
    "id": "my.source.momentsoriginal",
@@ -89,6 +89,50 @@
    "app": "com.zhiliaoapp.musically",
    "file": "packages/io.github.miketoryan.tiktokuslite-0.1.0.json",
    "sha256": "f561c77ac2d69177fdecaf7000cef6b59c82b73892eae47d1ebc0652e0bda02b"
+  },
+  {
+   "app": "com.tencent.xin",
+   "author": "boshao1996",
+   "description": "精简自 boshao1996。头像圆角、消息时间、可见语音自动转写和播放进度。请勿与微信增强 Lite 叠加。",
+   "id": "io.github.miketoryan.cn.wxextras",
+   "name": "微信 · 头像与语音",
+   "section": "Apps",
+   "version": "0.1.0",
+   "file": "packages/io.github.miketoryan.cn.wxextras-0.1.0.json",
+   "sha256": "5537285935f16dea1d2572f259de9c71f10c6e451c5c0114b5a7bc7417439f2c"
+  },
+  {
+   "id": "io.github.miketoryan.cn.wxfeed",
+   "name": "微信 · 朋友圈与视频号过滤",
+   "version": "0.1.0",
+   "author": "移植自 abox.plus 的 FuckWeChatAdBlocker v1.1.8-5",
+   "description": "精简自 cz2028，仅尝试过滤朋友圈和视频号广告。未验证各版本效果。",
+   "section": "Apps",
+   "app": "com.tencent.xin",
+   "file": "packages/io.github.miketoryan.cn.wxfeed-0.1.0.json",
+   "sha256": "a240bbd0952ccbcb918fdd729b01b2ed44f42c586295aca15322de0f05adad3b"
+  },
+  {
+   "id": "my.id.eskaseptian.igdownloader",
+   "name": "Instagram · IG-Downloader",
+   "version": "1.1",
+   "author": "eskaseptian",
+   "description": "保存 Instagram 帖子、Reels 与 Stories 图片或视频。需 JinSB 2.6.0 或以上及 newClass 支持。类名参考 SCInsta (GPL-3.0)。",
+   "section": "Apps",
+   "app": "com.burbn.instagram",
+   "file": "packages/my.id.eskaseptian.igdownloader-1.1.json",
+   "sha256": "0724e4e00adc25f1c322ba6ea1ae140d34cb42a7cb8ffda6236e2ad87259b4da"
+  },
+  {
+   "id": "my.id.eskaseptian.spotipi",
+   "name": "Spotify · Spotipi",
+   "version": "1.8",
+   "author": "eskaseptian",
+   "description": "跳过有 SponsorBlock 标记的播客片段，拦截部分遥测及系统评分提示。基于 EeveeSpotifyReincarnated，GPL-3.0。",
+   "section": "Apps",
+   "app": "com.spotify.client",
+   "file": "packages/my.id.eskaseptian.spotipi-1.8.json",
+   "sha256": "e2f032bc350b497be127dbecbc0191f6a1f24359b13846c4e2d985243d0446b2"
   }
  ]
 }

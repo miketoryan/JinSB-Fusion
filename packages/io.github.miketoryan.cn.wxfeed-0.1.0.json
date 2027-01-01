@@ -1,0 +1,24 @@
+{
+ "id": "io.github.miketoryan.cn.wxfeed",
+ "name": "微信 · 朋友圈与视频号过滤",
+ "version": "0.1.0",
+ "author": "移植自 abox.plus 的 FuckWeChatAdBlocker v1.1.8-5",
+ "description": "精简自 cz2028，仅尝试过滤朋友圈和视频号广告。未验证各版本效果。",
+ "section": "Apps",
+ "app": "com.tencent.xin",
+ "prefs": [
+  {
+   "key": "adstore",
+   "title": "朋友圈广告",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "finder",
+   "title": "视频号广告",
+   "kind": "switch",
+   "default": true
+  }
+ ],
+ "script": "// 微信去广告 (WeChat Ad Blocker) — jinsb 移植版\n// 改写自 FuckWeChatAdBlocker.dylib v1.1.8-5（作者 abox.plus）的 hook 列表与替换实现。\nconst alwaysGroups = {\n  adstore: [\n    [\"WCAdvertiseDataHelper\", \"IsAdvertiseDataValid:dataItem:\", 0],\n    [\"WCAdvertiseDataHelper\", \"isAdPreviewExpired:\", 1],\n    [\"WCAdvertiseInfo\", \"adExpired\", 1],\n  ],\n  // 视频号广告\n  finder: [\n    [\"WCAdFinderInfo\", \"isValid\", 0],\n    [\"+_TtC6WeChat31MBJsEventOnFinderMediaAdPreload\", \"startPreloadAdMedia\", 0],\n  ],\n};\n\nconst switches = {};\nfor (const key in alwaysGroups) switches[key] = alwaysGroups[key].map(([c, sel, v]) => always(c, sel, v));\nfunction apply() { for (const key in switches) for (const turn of switches[key]) turn(!!pref(key)); }\napply();\nonPrefs(apply);\n"
+}
