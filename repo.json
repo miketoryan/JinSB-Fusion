@@ -1,0 +1,17 @@
+{
+ "name": "JinSB-Fusion",
+ "description": "第三方 JinSB 插件测试源",
+ "packages": [
+  {
+   "id": "io.github.miketoryan.tiktokuslite",
+   "name": "TikTok US Lite",
+   "version": "0.1.0",
+   "author": "JinSB-Fusion",
+   "description": "美区 TikTok 推荐流广告过滤（测试版，未真机验证）",
+   "section": "Apps",
+   "app": "com.zhiliaoapp.musically",
+   "file": "packages/io.github.miketoryan.tiktokuslite-0.1.0.json",
+   "sha256": "f561c77ac2d69177fdecaf7000cef6b59c82b73892eae47d1ebc0652e0bda02b"
+  }
+ ]
+}
