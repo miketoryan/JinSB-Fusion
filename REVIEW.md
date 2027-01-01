@@ -1,3 +1,10 @@
+# 微信防误触 0.1.0 测试记录
+
+- 参考 [WeChatLite](https://github.com/boshao1996/jinsb-wechatlite/blob/main/source/tweaks/WeChatLite/tweak.js) 的候选入口，并对照 [0.1 分支版本](https://github.com/pgttnjrdyz-hue/jinsb-wechatlite/blob/main/packages/com.boshao.wechatlite-0.1.json)。两者都有延迟调用原操作的风险。对照 [JinSB 2.6.0](https://github.com/34306/jinsb/blob/2.6.0/jinsb/resident.js#L400-L412)，改成只放行用户新发起的一次同步操作。
+- 参考 John Herry 收录的 [DoubleTapLock](https://github.com/minhdepzai11200-hash/John-Herry-Repo/blob/main/source/tweaks/DoubleTapLock_3/tweak.js) 的短时防重复和 [WeChatAntiGroup](https://github.com/minhdepzai11200-hash/John-Herry-Repo/blob/main/source/tweaks/WeChatAntiGroup/tweak.js) 的按对象去重思路。未引入其后台操作。
+- 只考虑无返回值的候选方法。临时在内存匹配当前页面、动作、接收对象和适用的群标识。无主动网络请求、文件写入或联系人日志。仅记录入口数量及固定错误类别。取消或过期无法授权。未覆盖入口不受保护，识别失败也可能阻止正常操作。
+- Node 模拟验证开关、允许一次、取消、超时、旧弹窗、快速重复、对象变化和群变化。模拟值不代表实际匹配数。未在真机验证接口、弹窗和手势。
+
 # 微信隐私更新
 
 语音转发 2.0-zh2 与防撤回 1.1.1-zh2 分别移除 28 和 8 处脚本日志调用，避免输出收件标识、消息编号、时长和异常详情。保留原引擎要求和业务逻辑。宿主日志和已产生的记录不受影响。整合包 0.2.2 只执行 `void 0;`，用于替换旧版，不能清理已在运行的旧代码。已做静态比对与语法检查，未真机测试。以下为历史记录。

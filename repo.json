@@ -144,6 +144,17 @@
    "description": "仅供旧版 0.2.0 / 0.2.1 用户停用整合包。无功能，新用户无需安装。退出微信后生效，可直接左滑移除。",
    "file": "packages/io.github.miketoryan.cn.wechat-0.2.2.json",
    "sha256": "6d07b921e9579f633184f4a392886fc4cb57084fe2919ffeec7dd78e6e13d2c0"
+  },
+  {
+   "id": "io.github.miketoryan.cn.wxconfirm",
+   "name": "微信 · 防误触（测试版）",
+   "version": "0.1.0",
+   "author": "JinSB-Fusion",
+   "app": "com.tencent.xin",
+   "section": "Apps",
+   "description": "拍一拍、语音、视频分别默认关闭。仅部分入口，未覆盖处仍可直接拨出。允许一次后须在 5 秒内重复原操作。仅限知情联系人测试。",
+   "file": "packages/io.github.miketoryan.cn.wxconfirm-0.1.0.json",
+   "sha256": "3a548e6335e14d8283e8111be251ce8a641978afd45ff6ebba1559ade3a16086"
   }
  ]
 }
